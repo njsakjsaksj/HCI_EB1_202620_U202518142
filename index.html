@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal Raíces</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación superior (30% Verde) -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand">
+        <span class="brand-icon">🌱</span>
+        <div>
+          <h1>Huerto Vecinal Raíces</h1>
+          <p class="subtitle">Comunidad y cultivo urbano</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="guia">Guía de Plantas</button>
+        <button class="tab-btn" data-tab="calendario">Calendario y Jornadas</button>
+        <button class="tab-btn" data-tab="comunidad">Tareas y Comunidad</button>
+      </nav>
+
+      <button id="btn-open-profile" class="profile-trigger">
+        <span class="avatar-mini">MG</span>
+        <span id="header-user-name">María Gómez</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenido Principal (60% Blanco) -->
+  <main class="container main-content">
+
+    <!-- SECCIÓN 1: GUÍA GENERAL DE PLANTAS -->
+    <section id="tab-guia" class="tab-section active">
+      <div class="section-header">
+        <div>
+          <h2>Guía Botánica y Cuidados por Temporada</h2>
+          <p>Consulta fichas técnicas, filtra por especie y adapta el cuidado a la estación actual.</p>
+        </div>
+        <div class="season-selector-box">
+          <label for="season-select">Temporada:</label>
+          <select id="season-select">
+            <option value="primavera">🌸 Primavera</option>
+            <option value="verano">☀️ Verano</option>
+            <option value="otono">🍂 Otoño</option>
+            <option value="invierno">❄️ Invierno</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Barra de búsqueda y filtros -->
+      <div class="filter-bar">
+        <input type="text" id="plant-search" placeholder="Buscar planta (ej. Tomate, Romero, Fresa...)">
+        <div class="category-pills" id="category-filters">
+          <button class="pill active" data-cat="todas">Todas</button>
+          <button class="pill" data-cat="Hortalizas">Hortalizas</button>
+          <button class="pill" data-cat="Aromáticas">Aromáticas</button>
+          <button class="pill" data-cat="Frutales">Frutales</button>
+          <button class="pill" data-cat="Leguminosas">Leguminosas</button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Plantas -->
+      <div id="plants-grid" class="plants-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: CALENDARIO Y RECORDATORIOS -->
+    <section id="tab-calendario" class="tab-section">
+      <div class="section-header">
+        <div>
+          <h2>Calendario de Jornadas Comunitarias</h2>
+          <p>Haz clic en los días resaltados para filtrar o programa una nueva jornada vecinal.</p>
+        </div>
+        <button id="btn-show-all-events" class="btn-secondary">Ver todas las jornadas</button>
+      </div>
+
+      <div class="calendar-wrapper">
+        <!-- Calendario Mensual -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prev-month" class="icon-btn">&lt;</button>
+            <h3 id="calendar-month-year">Diciembre 2026</h3>
+            <button id="next-month" class="icon-btn">&gt;</button>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div id="calendar-days" class="calendar-days"></div>
+          <div class="calendar-legend">
+            <span><i class="dot-event"></i> Día con jornada programada</span>
+          </div>
+        </div>
+
+        <!-- Formulario rápido para agregar jornada -->
+        <div class="add-event-card">
+          <h3>Programar Jornada</h3>
+          <form id="event-form">
+            <div class="form-group">
+              <label for="ev-title">Título de la jornada</label>
+              <input type="text" id="ev-title" required placeholder="Ej. Siembra de bancal norte">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ev-date">Fecha</label>
+                <input type="date" id="ev-date" required>
+              </div>
+              <div class="form-group">
+                <label for="ev-time">Hora</label>
+                <input type="time" id="ev-time" required value="09:30">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ev-details">Detalles y materiales requeridos</label>
+              <textarea id="ev-details" rows="3" required placeholder="Indica el punto de encuentro y qué llevar..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">Guardar en Calendario</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sección de Recordatorios debajo del calendario -->
+      <div class="reminders-section">
+        <div class="reminders-header">
+          <h3>📌 Recordatorios de Jornadas</h3>
+          <span id="reminder-filter-label" class="badge-brown">Mostrando todas</span>
+        </div>
+        <div id="reminders-list" class="reminders-list"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CHECKLIST SEMANAL, MIEMBROS Y MATERIALES -->
+    <section id="tab-comunidad" class="tab-section">
+      <!-- 1. Checklist Semanal -->
+      <div class="card-block">
+        <div class="block-header">
+          <div>
+            <h2>✅ Checklist Semanal de Tareas</h2>
+            <p>Marca las labores completadas esta semana en el huerto.</p>
+          </div>
+          <div class="progress-box">
+            <span id="task-progress-text">0/0 completadas</span>
+            <div class="progress-bar">
+              <div id="task-progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="task-form" class="inline-form">
+          <input type="text" id="new-task-input" placeholder="Añadir nueva tarea semanal (ej. Revisar goteo bancal 3)..." required>
+          <select id="new-task-assignee">
+            <option value="María Gómez">María Gómez</option>
+            <option value="Carlos Ruiz">Carlos Ruiz</option>
+            <option value="Elena Torres">Elena Torres</option>
+            <option value="Javier Mendoza">Javier Mendoza</option>
+          </select>
+          <button type="submit" class="btn-primary">Añadir Tarea</button>
+        </form>
+
+        <ul id="weekly-checklist" class="checklist"></ul>
+      </div>
+
+      <!-- 2. Miembros del Huerto (Debajo del checklist) -->
+      <div class="card-block">
+        <div class="block-header">
+          <div>
+            <h2>👥 Miembros del Huerto</h2>
+            <p>Vecinos activos y visibilidad de sus datos de contacto según su configuración de privacidad.</p>
+          </div>
+        </div>
+        <div id="members-grid" class="members-grid"></div>
+      </div>
+
+      <!-- 3. Materiales del Huerto: En uso y Libres (Debajo de miembros) -->
+      <div class="card-block">
+        <div class="block-header">
+          <div>
+            <h2>🧰 Inventario de Materiales del Huerto</h2>
+            <p>Gestiona el préstamo y devolución de herramientas comunitarias.</p>
+          </div>
+        </div>
+
+        <div class="materials-split">
+          <!-- Columna En Uso -->
+          <div class="material-column in-use-box">
+            <h3>🔸 Materiales en Uso</h3>
+            <ul id="materials-in-use" class="material-list"></ul>
+          </div>
+
+          <!-- Columna Libres -->
+          <div class="material-column free-box">
+            <h3>🌿 Materiales Libres</h3>
+            <ul id="materials-free" class="material-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PERFIL DE USUARIO -->
+  <div id="profile-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Mi Perfil de Huerto</h3>
+        <button id="btn-close-profile" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-avatar-large">MG</div>
+        <div class="form-group">
+          <label for="prof-name">Nombre completo</label>
+          <input type="text" id="prof-name" value="María Gómez">
+        </div>
+        <div class="form-group">
+          <label for="prof-plot">Parcela / Bancal asignado</label>
